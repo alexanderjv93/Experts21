@@ -1,5 +1,7 @@
 # Startup and operating costs
 
+> **Update:** the owner has $10,000 and chose an app first. The budget to follow is in [decisions.md](decisions.md). The plans below were made before that and include a community. They are for comparison.
+
 ## Short answer
 
 A small start could cost about $10,300, then $920 a month, if the founder does most of the work. A typical paid build is about $77,800, then $9,200 a month.
@@ -92,14 +94,13 @@ This does not pay back the startup cost.
 - **Raptive:** 25,000 page views a month. [Reported] [12]
 - **Mediavine main program:** sources disagree on the rule. Ask them.
 
-These are website networks. Phone app ads use a separate service, such as AdMob.
+These are for websites, so they do not apply to an app. Phone app ads use a service such as AdMob.
 
 ## Suggestions
 
-1. Start with the small plan.
-2. Build one website that works well on phones. Make store apps after people return to it.
-3. Keep a backup income source ready, such as a low-cost no-ads plan or pet brand sponsors.
-4. Plan for 12 months of costs. For the small plan that is $10,299 + 12 × $920 = **$21,339**.
+1. Follow the $10,000 budget in [decisions.md](decisions.md).
+2. Test both ads and a paid version.
+3. The old small plan would cost $10,299 + 12 × $920 = **$21,339** for a year. That is over budget.
 
 ## Sources
 

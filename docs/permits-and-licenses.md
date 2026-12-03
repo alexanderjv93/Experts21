@@ -2,7 +2,7 @@
 
 ## Short answer
 
-We found no special federal license for a dog information app. We will likely need a registered company and perhaps a local business license. The larger job is following privacy, community, ad, and vet advice rules.
+We found no special federal license for a dog information app. We will likely need a registered company and perhaps a local business license. The larger job is following privacy, ad, and vet advice rules.
 
 Ask a lawyer before launch. The exact list depends on the state.
 
@@ -15,7 +15,7 @@ Ask a lawyer before launch. The exact list depends on the state.
 | Local business or home business license | Depends on place | City or county |
 | State tax account | Depends on what we sell | State |
 | Apple and Google developer accounts | For store apps | Apple, Google |
-| Copyright complaint agent | Strongly suggested for user posts | US Copyright Office |
+| Copyright complaint agent | Only if user posts are added | US Copyright Office |
 | Brand name search | Strongly suggested | US Patent and Trademark Office |
 | Privacy policy and terms of use | Yes | Lawyer |
 | Company owner report (BOI) | US companies are now exempt | FinCEN |
@@ -26,7 +26,9 @@ Sources: SBA on licenses [1], Copyright Office [2], FinCEN [3]. All [Reported].
 
 **Google test:** a new personal Google account needs 12 testers for 14 days in a row. [Reported] [5]
 
-## Community rules
+## Community rules (for later)
+
+Version 1 has no user posts, so most of these should not apply. Check again before adding any sharing.
 
 - **Apple:** filter bad posts, let users report, and let users block others. [Reported] [6]
 - **Google:** clear rules, in-app reporting, and blocking for direct contact. [Reported] [7]
@@ -48,6 +50,11 @@ Sources: SBA on licenses [1], Copyright Office [2], FinCEN [3]. All [Reported].
 - **Do not sell or promote cures.** The FDA may treat a product claimed to treat disease as a drug. Watch gut health ads closely. [Reported] [14]
 - **Careful features:** a log that shows what the owner entered is lower risk. A tool that says "your dog has X" or "give this dose" is high risk.
 
+## Paid plan rules
+
+- Show the price, renewal date, and how to cancel before anyone pays.
+- Plan to use Apple and Google billing. Check their current rules.
+
 ## Ad rules
 
 - Label paid posts, sponsored posts, and links that earn us money.
@@ -59,9 +66,7 @@ Sources: SBA on licenses [1], Copyright Office [2], FinCEN [3]. All [Reported].
 - [ ] Pick a state and check its license site
 - [ ] Form the company and get an EIN
 - [ ] Have a lawyer check terms, privacy, and health wording
-- [ ] Build report, block, remove, and delete-account tools
-- [ ] Set up the 48-hour image removal process
-- [ ] Register the copyright agent
+- [ ] Build a delete-account tool
 - [ ] Review insurance
 - [ ] Recheck the app store age laws
 

@@ -2,7 +2,7 @@
 
 ## Short answer
 
-Each part of our idea already exists. Among the products we looked at, few seem to combine all three. Being combined is not enough by itself. The combination must save the owner time.
+Each part of our idea already exists. The community was dropped for now. Among the products we looked at, few seem to link a log to guides. Being combined is not enough by itself. The combination must save the owner time.
 
 ## Main competitors
 
@@ -42,7 +42,7 @@ The same tracker guesses that Woofz earns $10,000 or more a month, mostly from a
 
 ## What they can copy
 
-Almost any feature. Harder to copy are trust, useful history for each dog, and a friendly community.
+Almost any feature. Harder to copy are trust and a useful history for each dog.
 
 ## Still unknown
 

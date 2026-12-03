@@ -23,8 +23,7 @@ The surveys come from different places and years. Do not add them together.
 | New puppy owners | Potty training, biting, feeding | Daily plan and log | 1 |
 | Owners of dogs with food trouble | Finding patterns to show the vet | Food and stool log | 2 |
 | New rescue dog owners | Fear and settling in | Step-by-step plan | 3 |
-| Breed fans | Habits of one breed | Breed group | 4 |
-| Experienced owners | Want to help and share | Community status | Needed for community |
+| Breed fans | Habits of one breed | Breed guides | 4 |
 
 ## Our first customer, as a sketch
 

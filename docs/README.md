@@ -4,29 +4,29 @@ Research date: December 2, 2026. This is background for the expert agents we wil
 
 ## The idea
 
-An app and website for dog owners, with three parts:
+A phone app for dog owners, with two parts:
 
 1. **Tracker:** log a dog's training and eating habits.
 2. **Knowledge base:** training, safety, gut health, and breed habits.
-3. **Community blog:** owners post and give each other advice.
 
-It makes money from ads once the audience is large enough.
+A community blog was dropped for now. Income may come from ads, a paid version, or both.
 
 ## What we learned
 
 1. **The market is big.** About 71 million US households had a dog in 2025, by one trade group's count.
-2. **The space is crowded.** Training apps, trackers, websites, and free forums already exist. Our opening is to join them together.
+2. **The space is crowded.** Training apps, trackers, websites, and free forums already exist. Our opening is to link the log to the guides.
 3. **Ads pay little per user.** In our middle case, 10,000 monthly users earn about $900 a month.
 4. **We cannot buy our way to scale.** Installs cost more than ads are likely to earn back. Growth must come from search, sharing, and partners.
 5. **Dog health advice is the touchiest area.** Teach in general terms. Do not diagnose or treat a particular dog.
-6. **A community creates duties.** We need rules, reporting, blocking, and a person who moderates.
 
-**Our suggestion:** start small with a tracker plus expert-checked guides for new puppy owners. Add the community once there are enough active users and a moderator.
+**The plan:** an app first, for new puppy owners, on a $10,000 budget. See [decisions.md](decisions.md). It overrides older ideas in the other files.
 
 ## Files
 
 | File | Question it answers |
 |---|---|
+| [decisions.md](decisions.md) | What has the owner decided? Read this first |
+| [expert-roster.md](expert-roster.md) | Which expert agents and skills do we need? |
 | [market.md](market.md) | How big is the opportunity? |
 | [target-customers.md](target-customers.md) | Who is it for? |
 | [competitors.md](competitors.md) | Who else does this? |
@@ -46,17 +46,15 @@ It makes money from ads once the audience is large enough.
 ## What we assumed
 
 - The business starts in the United States. The state is not chosen yet.
-- It launches on the web, iPhone, and Android.
+- It launches as an app on iPhone and Android, if the budget allows.
 - Users are adults. The app is not made for children.
-- No founder budget was given, so the costs show three sizes.
+- The budget is $10,000. The larger cost plans are for comparison.
 
 ## Decisions still needed from the owner
 
 1. Which state will the business be in?
-2. How much money and time is available?
-3. Can a paid plan be a backup if ads are too small?
-4. Website first, or app first?
-5. Who will check the training and health content?
+2. How much time is available each week?
+3. Who is the real vet that will check high-risk guides?
 
 Some sites block automated link checks, so not every link could be tested. Open a source before relying on it.
 

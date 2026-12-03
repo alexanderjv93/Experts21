@@ -2,7 +2,7 @@
 
 ## Short answer
 
-Start with the founder, a part-time developer, and paid experts who check content. Do not hire full-time staff on hoped-for ad money.
+Start with the founder only. The founder builds the app and approves the content. AI agents draft and check it, with short paid help when needed. Do not hire full-time staff on hoped-for ad money.
 
 ## Typical US pay, May 2025
 
@@ -16,35 +16,31 @@ Start with the founder, a part-time developer, and paid experts who check conten
 | Veterinarian | $130,100 | [Reported] [5] |
 | Animal trainer | $39,990 | [Reported] [6] |
 
-This is pay only. Taxes and benefits add more. We found no exact figure for community managers.
+This is pay only. Taxes and benefits add more.
 
 ## Who to add, and when [Estimate]
 
 | Stage | Monthly users | People |
 |---|---|---|
-| Test | Under 1,000 | Founder, one vet and one trainer for checks |
-| Launch | 1,000 to 10,000 | Add part-time developer and writer |
-| Community | 10,000 to 50,000 | Add part-time paid moderator |
+| Test | Under 1,000 | Founder |
+| Launch | 1,000 to 10,000 | Add short developer help, if income allows |
+| Build | 10,000 to 50,000 | Add part-time developer and writer |
 | Growth | 50,000 to 100,000 | Add part-time marketer |
-| Scale | Over 100,000 | Consider full-time developer and community lead |
-
-Open the community only when someone can check reports daily. If it opens earlier, the founder must do that job.
+| Scale | Over 100,000 | Consider full-time developer |
 
 ## Who does what
 
-- **Founder:** customers, choices, money, and partners
+- **Founder:** customers, choices, money, partners, and final approval
 - **Developer:** app, security, and backups
 - **Writer:** plain guides with sources
-- **Veterinarian:** safety, food, and gut guides
-- **Reward-based trainer or behavior expert:** training guides
-- **Moderator:** reports, bans, and urgent posts
+- **Veterinarian (optional, later):** safety, food, and gut guides
 - **Lawyer and accountant:** short jobs as needed
 
 ## How content gets checked
 
 1. The writer drafts it with sources.
-2. The right expert checks it. Vets check health. Trainers check training.
-3. The guide shows the expert's name, training, and date.
+2. The fact checker agent checks it, then the owner approves it. See the rules in [decisions.md](decisions.md).
+3. The guide shows the checker's name, true qualifications, and date.
 4. It is checked again every 12 months, or sooner after a safety alert. [Estimate]
 
 ## Starting points for content
@@ -55,13 +51,14 @@ Open the community only when someone can check reports daily. If it opens earlie
 
 ## Ideas for expert agents
 
+All agents read [decisions.md](decisions.md) first.
+
 | Agent | Reads first | Must not do |
 |---|---|---|
 | Product | target-customers, competitors | Skip user tests |
 | Finance | startup-and-operating-costs | Treat estimates as facts |
 | Legal and safety | permits-and-licenses, risks | Replace a lawyer |
-| Content | staffing, risks | Publish health content without a vet |
-| Community | permits-and-licenses, risks | Decide hard cases alone |
+| Content | staffing, risks | Publish health content without owner approval |
 | Marketing | marketing, target-customers | Make unproven claims |
 
 ## Sources
