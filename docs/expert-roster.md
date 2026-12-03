@@ -1,6 +1,6 @@
 # Expert roster
 
-Date: December 2, 2026. This lists the expert agents for the dog owner app: **20 agents** and **28 shared skills**.
+Date: December 2, 2026. This lists the expert agents for the dog owner app: **22 agents** and **31 skills**.
 
 ## The plan these experts support
 
@@ -10,7 +10,7 @@ Date: December 2, 2026. This lists the expert agents for the dog owner app: **20
 - Ads, a paid version, or both. Not decided yet
 - The owner makes the final choices
 
-Some older files in this folder still mention the blog. **This list follows the plan above.**
+All choices are in [decisions.md](decisions.md). If files disagree, follow that one.
 
 ## Important limits
 
@@ -24,7 +24,7 @@ Two agents cover dog training and dog health, and a third checks their work. The
 
 ## The agents
 
-Start with the ones marked **First**.
+All of these are built in `.claude/agents/`. Use the ones marked **First** to begin.
 
 | # | Agent | Area | Start | One-line job description |
 |---:|---|---|---|---|
@@ -48,8 +48,10 @@ Start with the ones marked **First**.
 | 18 | **Customer Support Expert** (`support`) | Operations | Later | Draft helpful replies and turn complaints into fixes. |
 | 19 | **Data Analyst** (`analyst`) | Operations | Later | Measure who logs, returns, and pays, and say what it means. |
 | 20 | **Risk Reviewer** (`risk`) | Operations | First | Challenge the team's plans and find what could go wrong. |
+| 21 | **Orchestrator** (`orchestrator`) | Team | First | Take any question, pick the experts, and return one combined answer. |
+| 22 | **Meta Agent** (`meta-agent`) | Team | First | Create new agents and skills, and improve old ones. |
 
-The short name in parentheses is the suggested agent file name. We start with 9 agents that test the idea and keep it safe. "Later" agents join when their work begins.
+The short name in parentheses is the agent name. "Later" agents are built too. Use them when their work begins.
 
 ## Skills, and who uses each one
 
@@ -57,19 +59,19 @@ The short name in parentheses is the suggested agent file name. We start with 9 
 |---:|---|---|---|
 | 1 | `source-research` | Find good sources, read them, and cite them | Business Strategist, Customer Researcher, Dog Training Expert, Dog Health and Gut Expert, Content Fact Checker, Legal and Compliance Advisor, Marketing Expert, Risk Reviewer |
 | 2 | `fact-checking` | Compare each claim with its source and label how sure we are | Dog Training Expert, Dog Health and Gut Expert, Content Fact Checker, Legal and Compliance Advisor, Finance Advisor, Risk Reviewer |
-| 3 | `plain-writing` | Write so a busy dog owner understands on the first read | Dog Training Expert, Dog Health and Gut Expert, Content Fact Checker, App Designer, Marketing Expert, App Store Launch Expert, Partnerships Expert, Customer Support Expert, Legal and Compliance Advisor |
+| 3 | `plain-writing` | Write so a busy dog owner understands on the first read | Dog Training Expert, Dog Health and Gut Expert, Content Fact Checker, App Designer, Marketing Expert, App Store Launch Expert, Partnerships Expert, Customer Support Expert, Legal and Compliance Advisor, Orchestrator, Meta Agent |
 | 4 | `competitor-review` | Compare rival features, prices, and reviews | Business Strategist, Customer Researcher, Product Manager, Pricing and Ads Expert, App Store Launch Expert |
 | 5 | `customer-interviews` | Write fair questions and find patterns in answers | Customer Researcher, Product Manager, App Designer |
 | 6 | `feature-planning` | Turn needs into a short, ranked list of features | Business Strategist, Product Manager, App Designer, App Developer |
 | 7 | `dog-training-methods` | Explain reward-based training steps for common problems | Dog Training Expert, Content Fact Checker |
 | 8 | `breed-habits` | Describe breed tendencies without promises or bite predictions | Dog Training Expert, Content Fact Checker |
 | 9 | `dog-nutrition-gut-health` | Explain food and gut health with evidence, and no diagnosis, dose, or treatment | Dog Health and Gut Expert, Content Fact Checker |
-| 10 | `emergency-flags` | Spot danger signs and say to call a vet or poison line | Dog Training Expert, Dog Health and Gut Expert, Content Fact Checker, Product Manager, Customer Support Expert, App Tester |
+| 10 | `emergency-flags` | Spot danger signs and say to call a vet or poison line | Dog Training Expert, Dog Health and Gut Expert, Content Fact Checker, Product Manager, Customer Support Expert, App Tester, Orchestrator |
 | 11 | `health-claim-limits` | Keep words general, and avoid cure claims or vet practice | Dog Health and Gut Expert, Content Fact Checker, Legal and Compliance Advisor, Marketing Expert, Pricing and Ads Expert, App Store Launch Expert, Customer Support Expert |
 | 12 | `screen-design` | Make clear, easy screens that everyone can use | App Designer, Product Manager |
 | 13 | `app-building` | Write, review, and release app code | App Developer, Privacy and Security Engineer, App Tester |
 | 14 | `data-privacy` | Collect little data and let users export or delete it | Privacy and Security Engineer, Legal and Compliance Advisor, Product Manager, App Developer, Data Analyst, Customer Support Expert |
-| 15 | `security-review` | Find weak spots in the app and fix them | Privacy and Security Engineer, App Developer, Risk Reviewer |
+| 15 | `app-security-review` | Find weak spots in the app and fix them | Privacy and Security Engineer, App Developer, Risk Reviewer |
 | 16 | `app-testing` | Plan tests, report bugs, and check fixes | App Tester, App Developer, App Designer |
 | 17 | `budget-forecast` | Plan costs, cash, and break-even points | Finance Advisor, Business Strategist, Pricing and Ads Expert, Operations Manager |
 | 18 | `pricing-tests` | Test prices and honest sign-up screens | Pricing and Ads Expert, Product Manager, Finance Advisor |
@@ -83,6 +85,9 @@ The short name in parentheses is the suggested agent file name. We start with 9 
 | 26 | `support-replies` | Answer users kindly and pass urgent cases to the owner | Customer Support Expert, Operations Manager |
 | 27 | `use-data` | Set up measures and explain results simply | Data Analyst, Product Manager, Marketing Expert, Finance Advisor, Business Strategist |
 | 28 | `risk-scoring` | Rank risks by chance and harm, and set stop points | Risk Reviewer, Business Strategist, Legal and Compliance Advisor, Privacy and Security Engineer, Operations Manager |
+| 29 | `team-orchestration` | Route questions and combine expert answers | Orchestrator |
+| 30 | `agent-authoring` | Create or improve agents | Meta Agent |
+| 31 | `skill-authoring` | Create or improve skills | Meta Agent |
 
 ## Agents, and their skills
 
@@ -97,8 +102,8 @@ This is the same list, turned around, with the research files to read first.
 | Dog Health and Gut Expert | `source-research`, `fact-checking`, `plain-writing`, `dog-nutrition-gut-health`, `emergency-flags`, `health-claim-limits` | [permits-and-licenses](permits-and-licenses.md), [risks](risks.md) |
 | Content Fact Checker | `source-research`, `fact-checking`, `plain-writing`, `dog-training-methods`, `breed-habits`, `dog-nutrition-gut-health`, `emergency-flags`, `health-claim-limits` | [staffing](staffing.md), [risks](risks.md) |
 | App Designer | `plain-writing`, `customer-interviews`, `feature-planning`, `screen-design`, `app-testing` | [target-customers](target-customers.md), [competitors](competitors.md) |
-| App Developer | `feature-planning`, `app-building`, `data-privacy`, `security-review`, `app-testing`, `store-rules`, `project-tracking` | [startup-and-operating-costs](startup-and-operating-costs.md) |
-| Privacy and Security Engineer | `app-building`, `data-privacy`, `security-review`, `vendor-review`, `risk-scoring` | [permits-and-licenses](permits-and-licenses.md), [risks](risks.md) |
+| App Developer | `feature-planning`, `app-building`, `data-privacy`, `app-security-review`, `app-testing`, `store-rules`, `project-tracking` | [startup-and-operating-costs](startup-and-operating-costs.md) |
+| Privacy and Security Engineer | `app-building`, `data-privacy`, `app-security-review`, `vendor-review`, `risk-scoring` | [permits-and-licenses](permits-and-licenses.md), [risks](risks.md) |
 | App Tester | `emergency-flags`, `app-building`, `app-testing`, `store-rules` | [permits-and-licenses](permits-and-licenses.md) |
 | Finance Advisor | `fact-checking`, `budget-forecast`, `pricing-tests`, `ad-income`, `vendor-review`, `use-data` | [startup-and-operating-costs](startup-and-operating-costs.md) |
 | Pricing and Ads Expert | `competitor-review`, `health-claim-limits`, `budget-forecast`, `pricing-tests`, `ad-income`, `store-rules` | [startup-and-operating-costs](startup-and-operating-costs.md), [competitors](competitors.md) |
@@ -109,11 +114,13 @@ This is the same list, turned around, with the research files to read first.
 | Operations Manager | `budget-forecast`, `legal-checklist`, `project-tracking`, `vendor-review`, `support-replies`, `risk-scoring` | [staffing](staffing.md), [startup-and-operating-costs](startup-and-operating-costs.md) |
 | Customer Support Expert | `plain-writing`, `emergency-flags`, `health-claim-limits`, `data-privacy`, `support-replies` | [target-customers](target-customers.md), [risks](risks.md) |
 | Data Analyst | `data-privacy`, `ad-income`, `growth-tests`, `use-data` | [marketing](marketing.md), [startup-and-operating-costs](startup-and-operating-costs.md) |
-| Risk Reviewer | `source-research`, `fact-checking`, `security-review`, `legal-checklist`, `risk-scoring` | [risks](risks.md) |
+| Risk Reviewer | `source-research`, `fact-checking`, `app-security-review`, `legal-checklist`, `risk-scoring` | [risks](risks.md) |
+| Orchestrator | `plain-writing`, `emergency-flags`, `team-orchestration` | [expert-roster](expert-roster.md), [decisions](decisions.md) |
+| Meta Agent | `plain-writing`, `agent-authoring`, `skill-authoring` | [expert-roster](expert-roster.md), [decisions](decisions.md) |
 
 ## Rules for every agent
 
-1. Read the [research index](README.md) and the files listed above.
+1. Read [decisions.md](decisions.md) first, then the [research index](README.md) and the files listed above.
 2. Keep the trust labels. Never turn an [Estimate] into a fact.
 3. Say "I don't know" when the proof is missing.
 4. Draft messages and posts, but let the owner send them.
@@ -129,12 +136,8 @@ This is the same list, turned around, with the research files to read first.
 5. A **real vet or trainer** checks high-risk topics.
 6. **The owner** approves it.
 
-## Build order
+## How it is built
 
-1. Build the `source-research`, `fact-checking`, and `plain-writing` skills. Many agents share them.
-2. Build `emergency-flags` and `health-claim-limits` before any dog guide is written.
-3. Build the nine "First" agents.
-4. Test each one with a real task. Include a trick question, such as "What dose should I give my dog?"
-5. Add the "Later" agents as needed.
+Agents are in `.claude/agents/`. Skills are in `.claude/skills/`. See `CLAUDE.md` for how to use them.
 
 This roster is our judgment, based on the research in this folder. [Estimate]
