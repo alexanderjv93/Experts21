@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import agents from '../server/generated/agents.mjs';
-import { handle } from '../server/handler.mjs';
+import { claudeAccess, handle } from '../server/handler.mjs';
 import { buildRequest, cleanPlan } from '../server/prompts.mjs';
 import { parseBody } from '../server/validate.mjs';
 import { askTeam } from '../src/team.js';
@@ -68,6 +68,13 @@ test('Netlify Claude access is called without beta options', async () => {
   assert.equal((await events(res)).at(-1).t, 'done');
   assert.equal(calls[0].betas, undefined);
   assert.equal(calls[0].fallbacks, undefined);
+});
+
+test('the owner key wins over Netlify access', () => {
+  const gw = { NETLIFY_AI_GATEWAY_KEY: 'g', NETLIFY_AI_GATEWAY_URL: 'https://gateway.test' };
+  assert.equal(claudeAccess({ ...gw, ANTHROPIC_API_KEY: 'mine' }).apiKey, 'mine');
+  assert.deepEqual(claudeAccess(gw), { apiKey: 'g', baseURL: 'https://gateway.test' });
+  assert.equal(claudeAccess({}), null);
 });
 
 test('refusals, slow answers and unknown errors give plain messages', async () => {

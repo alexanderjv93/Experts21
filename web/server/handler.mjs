@@ -16,6 +16,13 @@ const json = (status, error) => Response.json({ error }, { status, headers: { 'c
 const digest = (v) => createHash('sha256').update(v).digest();
 const samePassword = (a, b) => timingSafeEqual(digest(a), digest(b));
 
+// The owner's own key comes first. Without one, use Netlify's Claude access.
+export function claudeAccess(env) {
+  if (env.ANTHROPIC_API_KEY) return { apiKey: env.ANTHROPIC_API_KEY, baseURL: env.ANTHROPIC_BASE_URL };
+  if (env.NETLIFY_AI_GATEWAY_KEY && env.NETLIFY_AI_GATEWAY_URL) return { apiKey: env.NETLIFY_AI_GATEWAY_KEY, baseURL: env.NETLIFY_AI_GATEWAY_URL };
+  return null;
+}
+
 export async function handle(request, { env = process.env, makeClient, timeLimit = TIME_LIMIT_MS } = {}) {
   if (request.method !== 'POST') return json(405, 'Use POST.');
 
@@ -26,7 +33,12 @@ export async function handle(request, { env = process.env, makeClient, timeLimit
   if (env.APP_PASSWORD && !samePassword(request.headers.get('x-app-password') ?? '', env.APP_PASSWORD)) {
     return json(401, 'Enter the site password.');
   }
-  if (!env.ANTHROPIC_API_KEY) return json(500, 'No Claude access found in Netlify. Add ANTHROPIC_API_KEY or turn on Netlify AI features, then deploy again.');
+  const access = claudeAccess(env);
+  if (!access) {
+    // Names only, never values.
+    console.error('no Claude access:', ['ANTHROPIC_API_KEY', 'ANTHROPIC_BASE_URL', 'NETLIFY_AI_GATEWAY_KEY', 'NETLIFY_AI_GATEWAY_URL', 'OPENAI_API_KEY'].map((n) => `${n}=${n in env}`).join(' '));
+    return json(500, 'No Claude access found in Netlify. Add ANTHROPIC_API_KEY or turn on Netlify AI features, then deploy again.');
+  }
 
   let body;
   try {
@@ -37,9 +49,9 @@ export async function handle(request, { env = process.env, makeClient, timeLimit
   }
 
   const { agent, system, messages, format } = buildRequest(body);
-  const client = makeClient?.() ?? new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 1 });
+  const client = makeClient?.() ?? new Anthropic({ apiKey: access.apiKey, ...(access.baseURL && { baseURL: access.baseURL }), maxRetries: 1 });
   // Netlify's own Claude access sets ANTHROPIC_BASE_URL and drops beta headers, so the retry is off there.
-  const useFallback = FALLBACK_MODELS.has(agent.model) && !env.ANTHROPIC_BASE_URL;
+  const useFallback = FALLBACK_MODELS.has(agent.model) && !access.baseURL;
   const params = {
     model: agent.model,
     max_tokens: MAX_TOKENS,
