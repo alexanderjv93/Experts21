@@ -1,0 +1,50 @@
+:root { color-scheme: light dark; --bg: #faf8f4; --panel: #f1ede5; --text: #23211d; --muted: #655f54; --line: #ddd6c8; --accent: #1f6b52; --on-accent: #fff; --error: #a32a1c; }
+@media (prefers-color-scheme: dark) { :root { --bg: #191815; --panel: #23211d; --text: #f0ece3; --muted: #aaa395; --line: #3a372f; --accent: #6cc4a3; --on-accent: #10231c; --error: #ff9c8c; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, sans-serif; }
+button, textarea, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.app { display: grid; grid-template-columns: 320px minmax(0, 1fr); height: 100dvh; }
+.sidebar { background: var(--panel); border-right: 1px solid var(--line); overflow-y: auto; padding: 16px 12px; }
+.sidebar h1 { font-size: 1.1rem; margin: 0 8px 12px; }
+.sidebar button { display: flex; gap: 10px; width: 100%; text-align: left; border: 1px solid transparent; background: none; border-radius: 10px; padding: 8px; }
+.sidebar button:hover { border-color: var(--line); }
+.sidebar .agent.active { background: var(--bg); border-color: var(--accent); }
+.sidebar .team-button { flex-direction: column; gap: 2px; padding: 12px; margin-bottom: 12px; border-color: var(--accent); }
+.sidebar .team-button span { font-size: .85rem; }
+.sidebar .team-button.active { background: var(--accent); color: var(--on-accent); }
+.agent strong, .agent em, .agent small { display: block; }
+.agent em { font-style: normal; font-size: .85rem; }
+.agent small { color: var(--muted); font-size: .78rem; }
+.dot { flex: none; width: 10px; height: 10px; border-radius: 50%; margin-top: 7px; background: #4c7ad0; }
+.dot.cyan { background: #2b9bb0; } .dot.green { background: #3f9b58; } .dot.orange { background: #d77f2b; } .dot.pink { background: #cf5f97; }
+.dot.purple { background: #8a63c7; } .dot.red { background: #cc4b40; } .dot.yellow { background: #bf9a1e; }
+main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 16px 24px; border-bottom: 1px solid var(--line); }
+header h2 { margin: 0; font-size: 1.15rem; }
+header p { margin: 2px 0 0; color: var(--muted); font-size: .9rem; }
+.quiet { flex: none; background: none; border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; }
+.messages { flex: 1; overflow-y: auto; padding: 24px; }
+.messages > * { max-width: 760px; margin-inline: auto; }
+.intro { color: var(--muted); } .intro .label { margin-bottom: 4px; font-weight: 600; } .intro ul { margin: 0; padding-left: 20px; }
+.message { margin-bottom: 20px; overflow-wrap: anywhere; }
+.message.user p { background: var(--panel); border-radius: 14px; padding: 10px 16px; margin: 0 0 0 auto; width: fit-content; max-width: 85%; white-space: pre-wrap; }
+.message pre { overflow-x: auto; background: var(--panel); padding: 12px; border-radius: 8px; }
+.message h1, .message h2, .message h3 { font-size: 1.05rem; margin: 1em 0 .3em; }
+.who { color: var(--accent); }
+.step { border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; margin: 6px 0; font-size: .92rem; }
+.step summary { cursor: pointer; } .status { float: right; color: var(--muted); } .status.failed { color: var(--error); }
+.note { color: var(--muted); font-size: .9rem; } .error { color: var(--error); }
+.composer { display: flex; gap: 10px; padding: 12px 24px 6px; width: 100%; max-width: 808px; margin: 0 auto; }
+.composer textarea, .composer input { flex: 1; min-width: 0; resize: none; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+.composer button { border: 0; border-radius: 10px; padding: 0 20px; background: var(--accent); color: var(--on-accent); font-weight: 600; }
+.composer button:disabled { opacity: .5; cursor: default; }
+footer { text-align: center; color: var(--muted); font-size: .8rem; padding: 4px 16px 12px; }
+.menu-button { display: none; }
+@media (max-width: 760px) {
+  .app { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
+  .menu-button { display: block; text-align: left; padding: 10px 16px; border: 0; border-bottom: 1px solid var(--line); background: var(--panel); }
+  .sidebar { display: none; } .sidebar.open { display: block; position: fixed; inset: 45px 0 0; z-index: 2; }
+  header, .messages { padding: 14px 16px; } .composer { padding: 10px 16px 4px; }
+}
