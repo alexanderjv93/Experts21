@@ -26,7 +26,7 @@ export async function handle(request, { env = process.env, makeClient, timeLimit
   if (env.APP_PASSWORD && !samePassword(request.headers.get('x-app-password') ?? '', env.APP_PASSWORD)) {
     return json(401, 'Enter the site password.');
   }
-  if (!env.ANTHROPIC_API_KEY) return json(500, 'ANTHROPIC_API_KEY is not set in Netlify. Add it, then deploy again.');
+  if (!env.ANTHROPIC_API_KEY) return json(500, 'No Claude access found in Netlify. Add ANTHROPIC_API_KEY or turn on Netlify AI features, then deploy again.');
 
   let body;
   try {
@@ -38,6 +38,8 @@ export async function handle(request, { env = process.env, makeClient, timeLimit
 
   const { agent, system, messages, format } = buildRequest(body);
   const client = makeClient?.() ?? new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 1 });
+  // Netlify's own Claude access sets ANTHROPIC_BASE_URL and drops beta headers, so the retry is off there.
+  const useFallback = FALLBACK_MODELS.has(agent.model) && !env.ANTHROPIC_BASE_URL;
   const params = {
     model: agent.model,
     max_tokens: MAX_TOKENS,
@@ -46,7 +48,7 @@ export async function handle(request, { env = process.env, makeClient, timeLimit
     // Caching makes repeat questions to the same expert cheaper.
     system: [{ type: 'text', text: system, cache_control: { type: 'ephemeral' } }],
     messages,
-    ...(FALLBACK_MODELS.has(agent.model) && { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' }),
+    ...(useFallback && { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' }),
   };
 
   const encoder = new TextEncoder();
@@ -61,7 +63,8 @@ export async function handle(request, { env = process.env, makeClient, timeLimit
       abort.signal.addEventListener('abort', () => { if (!timedOut) open = false; });
       send({ t: 'start' });
       try {
-        stream = client.beta.messages.stream(params, { signal: abort.signal });
+        const api = useFallback ? client.beta.messages : client.messages;
+        stream = api.stream(params, { signal: abort.signal });
         for await (const event of stream) {
           if (body.mode !== 'route' && event.type === 'content_block_delta' && event.delta.type === 'text_delta') {
             send({ t: 'text', v: event.delta.text });
@@ -96,7 +99,7 @@ function explain(err) {
   if (err instanceof Anthropic.AuthenticationError) return 'Claude rejected the API key. Check ANTHROPIC_API_KEY in Netlify.';
   if (err instanceof Anthropic.PermissionDeniedError) return 'This API key cannot use that model.';
   if (err instanceof Anthropic.RateLimitError) return 'Claude is getting too many requests. Wait a minute and try again.';
-  if (err instanceof Anthropic.BadRequestError) return 'Claude could not accept the request. Check that your Anthropic account has credit.';
+  if (err instanceof Anthropic.BadRequestError) return 'Claude could not accept the request. Check that your Claude or Netlify account has credit.';
   if (err instanceof Anthropic.InternalServerError) return 'Claude is busy right now. Try again soon.';
   if (err instanceof Anthropic.APIConnectionError) return 'Could not reach Claude. Try again.';
   return 'Something went wrong. Try again.';

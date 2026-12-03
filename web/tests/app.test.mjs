@@ -61,6 +61,15 @@ test('a chat streams text and never sends the key', async () => {
   assert.match(calls[0].system[0].text, /docs\/decisions\.md/);
 });
 
+test('Netlify Claude access is called without beta options', async () => {
+  const calls = [];
+  const makeClient = () => ({ messages: fakeClient('Hi', 'end_turn', calls)().beta.messages });
+  const res = await handle(post(chat), { env: { ...env, ANTHROPIC_BASE_URL: 'https://gateway.test' }, makeClient });
+  assert.equal((await events(res)).at(-1).t, 'done');
+  assert.equal(calls[0].betas, undefined);
+  assert.equal(calls[0].fallbacks, undefined);
+});
+
 test('refusals, slow answers and unknown errors give plain messages', async () => {
   assert.equal((await events(await handle(post(chat), { env, makeClient: fakeClient('', 'refusal') }))).at(-1).t, 'error');
   const slow = () => ({ beta: { messages: { stream: (p, { signal }) => ({

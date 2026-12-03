@@ -36,6 +36,10 @@ A Claude.ai subscription is not the same as API credit.
 
 Already deployed and forgot a variable? Open **Project configuration**, then **Environment variables**. Add it, then go to **Deploys** and choose **Trigger deploy**. New values only work after a new deploy.
 
+## Using Netlify's Claude access instead of your own key
+
+Leave `ANTHROPIC_API_KEY` out. Netlify then sets it for you in the function and pays with your Netlify credits. Keep `APP_PASSWORD`. If your credits run out, Netlify pauses the whole site.
+
 ## Changing your experts
 
 Edit the files on GitHub. Netlify builds again by itself.
@@ -74,9 +78,9 @@ npm run build
 
 | Message | Fix |
 |---|---|
-| ANTHROPIC_API_KEY is not set | Add it in Netlify, then deploy again |
+| No Claude access found | Add `ANTHROPIC_API_KEY`, or turn on Netlify AI features. Then deploy again |
 | Claude rejected the API key | Make a new key and replace the old one |
-| Check that your Anthropic account has credit | Add credit in the Claude Console |
+| Check that your Claude or Netlify account has credit | Check your credit, then try again |
 | Enter the site password | Type your `APP_PASSWORD` value |
 | Too many requests | Wait one minute |
 | The build fails with "has no personality line" | Add a `personality:` line to the named agent |
